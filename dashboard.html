@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Script.js Test Page</title>
+</head>
+<body>
+    <h1>Script.js Test</h1>
+    <h2>Customer Sessions (JSON)</h2>
+
+    <div class="controls">
+      <button id="jsonGenerate" class="btn btn-main">Generate</button>
+      <button id="jsonClear" class="btn">Clear</button>
+      <button id="jsonRaw" class="btn">Show Raw File</button>
+    </div>
+
+    <input id="jsonSearch" class="search" type="text"
+           placeholder="Search sessions (customer, computer ID, date, payment...)" />
+
+    <p id="jsonStatus" class="status"></p>
+    <p id="jsonCount" class="count"></p>
+
+    <!-- Empty on purpose: JavaScript fills it when a button is clicked -->
+    <div id="jsonContainer" class="container-box"></div>
+    <script src="script.js"></script>
+</body>
+</html>
