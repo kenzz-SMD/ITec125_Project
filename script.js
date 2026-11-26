@@ -41,7 +41,7 @@ function loadSessions(jsonText) {
 
     let data;
     try {
-        data = JSON.parse(jsonText); // This line parses the JSON text, but it should receive valid JSON string data.
+        data = JSON.parse(jsonText);
     } catch (parseError) {
         console.log("Error parsing JSON data: " + parseError.message);
         throw new Error("Failed to parse JSON data: " + parseError.message);
@@ -101,6 +101,7 @@ function renderTable(rows) {
     console.log("Table rendered successfully.");
 }
 
+
 function filterSessions(term) {
     const searchTerm = String(term || "").toLowerCase();
     return allSessions.filter(function(session) {
@@ -110,23 +111,24 @@ function filterSessions(term) {
         }
         return text.toLowerCase().includes(searchTerm);
     });
+
+
 }
 async function generateJson() {
     console.log("Generating JSON file...");
     setStatus(jsonStatus, "Loading customers from " + JSON_File + "...", "loading");
 
     try {
-        const response = await fetch(JSON_File);   // FIX 6: this is a Response, not text
+        const response = await fetch(JSON_File);
         console.log("Response status: " + response.status);
 
-        // FIX 7: fetch() does not fail on 404, so check response.ok yourself
         if (!response.ok) {
             console.log("File not found or server error (status " + response.status + ")");
             throw new Error("Could not load " + JSON_File + " (status " + response.status + ").");
         }
 
         const jsonText = await response.text();
-        loadSessions(jsonText);          // FIX 8: was parse(...), which does not exist
+        loadSessions(jsonText);      
         jsonSearch.value = "";
         renderTable(allSessions);
         jsonView = "rendered";
@@ -141,7 +143,36 @@ async function generateJson() {
         setStatus(jsonStatus, "Error: " + error.message, "error");
     }
 } 
-// clear
+
+
+async function showRawJson() {
+    console.log("Showing raw JSON data...");
+    setStatus(jsonStatus, "Loading raw JSON from " + JSON_File + "...", "loading");
+    try{
+        const response = await fetch(JSON_File);
+        if (!response.ok) {
+            console.log("File not found or server error (status " + response.status + ")");
+            throw new Error("Could not load " + JSON_File + " (status " + response.status + ").");
+    }
+    const jsonText = await response.text();
+    resetContainer(jsonContainer, "raw-json");
+    const pre = document.createElement("pre");
+    pre.textContent = jsonText;
+    jsonContainer.appendChild(pre);
+    setCount(jsonCount, "Showing raw JSON data.");
+    jsonView = "raw";
+    setStatus(jsonStatus, "Successfully loaded raw JSON data.", "success");
+    console.log("[JSON] Raw JSON data displayed successfully.");    
+    }catch (error) {
+        console.log("raw file display error: " + error.message);
+        jsonView = "none";
+        resetContainer(jsonContainer, "");
+        setCount(jsonCount, "");
+        setStatus(jsonStatus, "Error: " + error.message, "error");
+  }
+}
+
+
 function clearJson() {
     console.log("Clearing JSON data...");
     resetContainer(jsonContainer, "");
