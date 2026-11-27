@@ -1,12 +1,12 @@
 const JSON_File = "customersession.json";
 
 const sessionColumns = [
-    "SessionId", "ComputerID", "CustomerName", "SessionDate", "StartTime", "Duration", "TotalAmount"
+    "SessionID", "ComputerID", "CustomerName", "SessionDate", "StartTime", "Duration", "TotalAmount"
 ];
 
 
 const sessionLabels = {
-    sessionId: "Session ID",
+    SessionID: "Session ID",
     ComputerID: "Computer ID",
     CustomerName: "Customer Name",
     SessionDate: "Session Date",
@@ -111,8 +111,7 @@ function filterSessions(term) {
         }
         return text.toLowerCase().includes(searchTerm);
     });
-
-
+    
 }
 async function generateJson() {
     console.log("Generating JSON file...");
