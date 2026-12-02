@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<computers>
+    <computer>
+        <computerID>PC001</computerID>
+        <computerName>Predator 01</computerName>
+        <processor>Ryzen 5 5600</processor>
+        <ram>16GB</ram>
+        <gpu>RTX 3060</gpu>
+        <hourlyRate>30</hourlyRate>
+        <status>Available</status>
+    </computer>
+
+    <computer>
+        <computerID>PC002</computerID>
+        <computerName>Predator 02</computerName>
+        <processor>Ryzen 5 5600</processor>
+        <ram>16GB</ram>
+        <gpu>RTX 3060</gpu>
+        <hourlyRate>30</hourlyRate>
+        <status>In Use</status>
+    </computer>
+
+    <computer>
+        <computerID>PC003</computerID>
+        <computerName>Phantom 01</computerName>
+        <processor>Intel Core i5-12400F</processor>
+        <ram>16GB</ram>
+        <gpu>RTX 4060</gpu>
+        <hourlyRate>30</hourlyRate>
+        <status>Available</status>
+    </computer>
+
+    <computer>
+        <computerID>PC004</computerID>
+        <computerName>Phantom 02</computerName>
+        <processor>Intel Core i5-12400F</processor>
+        <ram>32GB</ram>
+        <gpu>RTX 4060</gpu>
+        <hourlyRate>30</hourlyRate>
+        <status>In Use</status>
+    </computer>
+
+    <computer>
+        <computerID>PC005</computerID>
+        <computerName>Viper 01</computerName>
+        <processor>Ryzen 7 5700X</processor>
+        <ram>32GB</ram>
+        <gpu>RTX 4070</gpu>
+        <hourlyRate>30</hourlyRate>
+        <status>Available</status>
+    </computer>
+
+    <computer>
+        <computerID>PC006</computerID>
+        <computerName>Viper 02</computerName>
+        <processor>Ryzen 7 5700X</processor>
+        <ram>32GB</ram>
+        <gpu>RTX 4070</gpu>
+        <hourlyRate>30</hourlyRate>
+        <status>Maintenance</status>
+    </computer>
+
+    <computer>
+        <computerID>PC007</computerID>
+        <computerName>Titan 01</computerName>
+        <processor>Intel Core i7-12700F</processor>
+        <ram>32GB</ram>
+        <gpu>RTX 4070 Ti</gpu>
+        <hourlyRate>30</hourlyRate>
+        <status>Available</status>
+    </computer>
+
+    <computer>
+        <computerID>PC008</computerID>
+        <computerName>Titan 02</computerName>
+        <processor>Intel Core i7-12700F</processor>
+        <ram>32GB</ram>
+        <gpu>RTX 4070 Ti</gpu>
+        <hourlyRate>30</hourlyRate>
+        <status>In Use</status>
+    </computer>
+
+    <computer>
+        <computerID>PC009</computerID>
+        <computerName>Shadow 01</computerName>
+        <processor>Ryzen 9 5900X</processor>
+        <ram>64GB</ram>
+        <gpu>RTX 4080</gpu>
+        <hourlyRate>30</hourlyRate>
+        <status>Available</status>
+    </computer>
+
+    <computer>
+        <computerID>PC010</computerID>
+        <computerName>Shadow 02</computerName>
+        <processor>Ryzen 9 5900X</processor>
+        <ram>64GB</ram>
+        <gpu>RTX 4080</gpu>
+        <hourlyRate>30</hourlyRate>
+        <status>Available</status>
+    </computer>
+</computers>
