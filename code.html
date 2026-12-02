@@ -1,1 +1,611 @@
+
 <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaming Cafe Management System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b0b0b;
+    color: white;
+    padding: 30px;
+}
+
+header {
+    background: #300000;
+    border-left: 6px solid #e00000;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+}
+
+header h1 {
+    color: #ff3333;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #ccc;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: #191919;
+    border: 1px solid #500000;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.stat-card h3 {
+    color: #aaa;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    color: #ff3333;
+    margin-top: 10px;
+    font-size: 28px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+input, select {
+    background: #191919;
+    color: white;
+    border: 1px solid #700000;
+    padding: 12px;
+    border-radius: 5px;
+    outline: none;
+}
+
+input {
+    flex: 1;
+    min-width: 200px;
+}
+
+button {
+    background: #850000;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #d00000;
+}
+
+.section-title {
+    color: #ff3333;
+    margin: 30px 0 15px;
+}
+
+.table-container {
+    background: #151515;
+    border: 1px solid #500000;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin-bottom: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+}
+
+thead {
+    background: #650000;
+}
+
+th {
+    color: white;
+    padding: 16px 12px;
+    text-align: left;
+}
+
+td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #333;
+    color: #ddd;
+}
+
+tbody tr:hover {
+    background: #2b1010;
+}
+
+.status {
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.available {
+    background: #123d22;
+    color: #4dff88;
+}
+
+.inuse {
+    background: #493500;
+    color: #ffcc55;
+}
+
+.maintenance {
+    background: #4a1717;
+    color: #ff6666;
+}
+
+.details-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+#message, #sessionMessage {
+    color: #ff7777;
+    margin: 15px 0;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    margin-top: 30px;
+    font-size: 13px;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>GAMING CAFE MANAGEMENT SYSTEM</h1>
+    <p>Computer Units and Customer Sessions Management Dashboard</p>
+</header>
+
+<!-- COMPUTER STATISTICS -->
+<div class="stats">
+
+    <div class="stat-card">
+        <h3>Total Computers</h3>
+        <h2 id="total">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Available Computers</h3>
+        <h2 id="available">0</h2>
+    </div>
+
+    <div class="stat-card">
+        <h3>Computers In Use</h3>
+        <h2 id="inuse">0</h2>
+    </div>
+
+</div>
+
+<!-- COMPUTER UNITS SECTION -->
+<h2 class="section-title">Computer Units Management (XML)</h2>
+
+<div class="controls">
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search computer ID or name..."
+        oninput="displayComputers()"
+    >
+
+    <select id="filter" onchange="displayComputers()">
+        <option value="All">All Status</option>
+        <option value="Available">Available</option>
+        <option value="In Use">In Use</option>
+        <option value="Maintenance">Maintenance</option>
+    </select>
+
+    <button onclick="loadXML()">Refresh Computers</button>
+
+    <button onclick="resetFilters()">Reset</button>
+
+</div>
+
+<p id="message"></p>
+
+<div class="table-container">
+
+<table>
+    <thead>
+        <tr>
+            <th>Computer ID</th>
+            <th>Computer Name</th>
+            <th>Processor</th>
+            <th>RAM</th>
+            <th>GPU</th>
+            <th>Hourly Rate</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody id="computerTable"></tbody>
+</table>
+
+</div>
+
+<!-- CUSTOMER SESSIONS SECTION -->
+<h2 class="section-title">Customer Sessions (JSON)</h2>
+
+<div class="controls">
+    <button onclick="loadJSON()">Refresh Customer Sessions</button>
+</div>
+
+<p id="sessionMessage"></p>
+
+<div class="table-container">
+
+<table>
+    <thead>
+        <tr>
+            <th>Session ID</th>
+            <th>Computer ID</th>
+            <th>Customer Name</th>
+            <th>Session Date</th>
+            <th>Start Time</th>
+            <th>Duration (Hours)</th>
+            <th>Total Amount</th>
+        </tr>
+    </thead>
+
+    <tbody id="sessionTable"></tbody>
+</table>
+
+</div>
+
+<footer>
+    Gaming Cafe Management System | XML and JSON Data
+</footer>
+
+</div>
+
+<script>
+
+// COMPUTER DATA FROM XML
+
+let computers = [];
+
+function loadXML() {
+
+    fetch("computerUnits.xml")
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("XML file not found.");
+        }
+
+        return response.text();
+    })
+    .then(data => {
+
+        let parser = new DOMParser();
+        let xml = parser.parseFromString(data, "text/xml");
+
+        if (xml.querySelector("parsererror")) {
+            throw new Error("Invalid XML format.");
+        }
+
+        let computerList = xml.getElementsByTagName("computer");
+
+        computers = [];
+
+        for (let i = 0; i < computerList.length; i++) {
+
+            let computer = computerList[i];
+
+            function getValue(tag) {
+                return computer.getElementsByTagName(tag)[0]?.textContent.trim() || "";
+            }
+
+            computers.push({
+                id: getValue("ComputerID"),
+                name: getValue("ComputerName"),
+                processor: getValue("Processor"),
+                ram: getValue("RAM"),
+                gpu: getValue("GPU"),
+                rate: getValue("HourlyRate"),
+                status: getValue("Status")
+            });
+
+        }
+
+        updateStats();
+        displayComputers();
+
+        document.getElementById("message").textContent =
+            "Computer data loaded successfully!";
+
+    })
+    .catch(error => {
+        document.getElementById("message").textContent =
+            error.message;
+    });
+
+}
+
+function updateStats() {
+
+    document.getElementById("total").textContent =
+        computers.length;
+
+    document.getElementById("available").textContent =
+        computers.filter(c => c.status.toLowerCase() === "available").length;
+
+    document.getElementById("inuse").textContent =
+        computers.filter(c => c.status.toLowerCase() === "in use").length;
+
+}
+
+function displayComputers() {
+
+    let table = document.getElementById("computerTable");
+
+    let search = document.getElementById("search")
+        .value.toLowerCase();
+
+    let filter = document.getElementById("filter").value;
+
+    table.innerHTML = "";
+
+    let filtered = computers.filter(c => {
+
+        let matchesSearch =
+            c.id.toLowerCase().includes(search) ||
+            c.name.toLowerCase().includes(search);
+
+        let matchesStatus =
+            filter === "All" || c.status === filter;
+
+        return matchesSearch && matchesStatus;
+
+    });
+
+    if (filtered.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="8" style="text-align:center;">
+                    No computers found.
+                </td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    filtered.forEach(c => {
+
+        let statusClass = "";
+
+        if (c.status === "Available") {
+            statusClass = "available";
+        } else if (c.status === "In Use") {
+            statusClass = "inuse";
+        } else {
+            statusClass = "maintenance";
+        }
+
+        let row = document.createElement("tr");
+
+        let values = [
+            c.id,
+            c.name,
+            c.processor,
+            c.ram,
+            c.gpu,
+            c.rate
+        ];
+
+        values.forEach(value => {
+            let cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        let statusCell = document.createElement("td");
+        let badge = document.createElement("span");
+
+        badge.className = "status " + statusClass;
+        badge.textContent = c.status;
+
+        statusCell.appendChild(badge);
+        row.appendChild(statusCell);
+
+        let actionCell = document.createElement("td");
+        let button = document.createElement("button");
+
+        button.textContent = "View Details";
+        button.className = "details-btn";
+
+        button.onclick = function() {
+            viewDetails(c.id);
+        };
+
+        actionCell.appendChild(button);
+        row.appendChild(actionCell);
+
+        table.appendChild(row);
+
+    });
+
+}
+
+function viewDetails(id) {
+
+    let c = computers.find(item => item.id === id);
+
+    if (c) {
+        alert(
+            "COMPUTER DETAILS\n\n" +
+            "Computer ID: " + c.id + "\n" +
+            "Computer Name: " + c.name + "\n" +
+            "Processor: " + c.processor + "\n" +
+            "RAM: " + c.ram + "\n" +
+            "GPU: " + c.gpu + "\n" +
+            "Hourly Rate: " + c.rate + "\n" +
+            "Status: " + c.status
+        );
+    }
+
+}
+
+function resetFilters() {
+
+    document.getElementById("search").value = "";
+    document.getElementById("filter").value = "All";
+
+    displayComputers();
+
+}
+
+
+// CUSTOMER SESSION DATA FROM JSON
+
+let sessions = [];
+
+function loadJSON() {
+
+    fetch("Customer_Sessions.json")
+    .then(response => {
+
+        if (!response.ok) {
+            throw new Error("JSON file not found.");
+        }
+
+        return response.json();
+
+    })
+    .then(data => {
+
+        // Get the CustomerSessions array from the JSON file
+
+        if (!Array.isArray(data.CustomerSessions)) {
+            throw new Error("Invalid JSON format. CustomerSessions array not found.");
+        }
+
+        sessions = data.CustomerSessions;
+
+        displaySessions();
+
+        document.getElementById("sessionMessage").textContent =
+            "Customer session data loaded successfully!";
+
+        console.log("Customer sessions loaded:", sessions);
+
+    })
+    .catch(error => {
+
+        document.getElementById("sessionMessage").textContent =
+            error.message;
+
+        console.error("JSON loading error:", error);
+
+    });
+
+}
+
+function displaySessions() {
+
+    let table = document.getElementById("sessionTable");
+
+    table.innerHTML = "";
+
+    if (sessions.length === 0) {
+
+        let row = document.createElement("tr");
+        let cell = document.createElement("td");
+
+        cell.colSpan = 7;
+        cell.textContent = "No customer sessions found.";
+        cell.style.textAlign = "center";
+
+        row.appendChild(cell);
+        table.appendChild(row);
+
+        return;
+    }
+
+    sessions.forEach(session => {
+
+        let row = document.createElement("tr");
+
+        let values = [
+            session.SessionID,
+            session.ComputerID,
+            session.CustomerName,
+            session.SessionDate,
+            session.StartTime,
+            session.Duration + " Hours",
+            "₱" + Number(session.TotalAmount).toFixed(2)
+        ];
+
+        values.forEach(value => {
+
+            let cell = document.createElement("td");
+
+            cell.textContent = value;
+
+            row.appendChild(cell);
+
+        });
+
+        table.appendChild(row);
+
+    });
+
+}
+
+
+// LOAD BOTH FILES WHEN THE PAGE OPENS
+
+loadXML();
+loadJSON();
+
+</script>
+
+</body>
+</html>
