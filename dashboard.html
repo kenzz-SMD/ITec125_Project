@@ -4,216 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Computer Lab Dashboard</title>
-<<<<<<< HEAD
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #0b0b0b;
-            color: white;
-            min-height: 100vh;
-            padding: 40px;
-        }
-
-        h1 {
-            color: #e50914;
-            font-size: 32px;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        h2 {
-            color: white;
-            font-size: 21px;
-            margin-bottom: 25px;
-            border-left: 5px solid #e50914;
-            padding-left: 12px;
-        }
-
-        .controls {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            background: #222;
-            color: white;
-            border: 1px solid #444;
-            padding: 11px 22px;
-            border-radius: 6px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s ease;
-        }
-
-        .btn:hover {
-            background: #3a090c;
-            border-color: #e50914;
-            transform: translateY(-2px);
-        }
-
-        .btn-main {
-            background: #b0000d;
-            border: 1px solid #e50914;
-        }
-
-        .btn-main:hover {
-            background: #e50914;
-        }
-
-        .search {
-            width: 100%;
-            max-width: 500px;
-            padding: 13px 16px;
-            background: #181818;
-            color: white;
-            border: 1px solid #444;
-            border-radius: 6px;
-            font-size: 14px;
-            outline: none;
-            margin-bottom: 15px;
-        }
-
-        .search:focus {
-            border-color: #e50914;
-            box-shadow: 0 0 8px rgba(229, 9, 20, 0.3);
-        }
-
-        .search::placeholder {
-            color: #888;
-        }
-
-        .status {
-            margin: 10px 0;
-            font-size: 14px;
-            color: #aaa;
-        }
-
-        .statusloading {
-            color: #ffb020;
-        }
-
-        .statussuccess {
-            color: #22c55e;
-        }
-
-        .statuserror {
-            color: #ff4444;
-        }
-
-        .statusinfo {
-            color: #e50914;
-        }
-
-        .count {
-            color: #aaa;
-            font-size: 13px;
-            margin: 12px 0;
-        }
-
-        .container-box {
-            width: 100%;
-            min-height: 100px;
-            background: #141414;
-            border: 1px solid #333;
-            border-radius: 10px;
-            padding: 20px;
-            margin-top: 15px;
-            overflow-x: auto;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 750px;
-        }
-
-        th {
-            background: #8b0000;
-            color: white;
-            padding: 15px 12px;
-            text-align: left;
-            font-size: 14px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        td {
-            padding: 14px 12px;
-            border-bottom: 1px solid #333;
-            color: #ddd;
-            font-size: 14px;
-        }
-
-        tbody tr:nth-child(even) {
-            background: #1c1c1c;
-        }
-
-        tbody tr:nth-child(odd) {
-            background: #141414;
-        }
-
-        tr:hover td {
-            background: #351013;
-            color: white;
-            transition: 0.2s ease;
-        }
-
-        .raw-json {
-            background: #141414;
-            border: 1px solid #8b0000;
-        }
-
-        .raw-json pre {
-            color: #ff7777;
-            font-family: Consolas, monospace;
-            font-size: 14px;
-            white-space: pre-wrap;
-            overflow-wrap: anywhere;
-            line-height: 1.7;
-        }
-
-        @media screen and (max-width: 768px) {
-            body {
-                padding: 20px;
-            }
-
-            h1 {
-                font-size: 25px;
-            }
-
-            h2 {
-                font-size: 18px;
-            }
-
-            .controls {
-                flex-direction: column;
-            }
-
-            .btn {
-                width: 100%;
-            }
-
-            .search {
-                max-width: 100%;
-            }
-
-            .container-box {
-                padding: 12px;
-            }
-        }
-=======
     <style>
       :root {
         color-scheme: dark;
@@ -524,7 +314,6 @@
           padding: 10px 8px;
         }
       }
->>>>>>> 7b7a48d95e26f358b3f7e754adc31dd7c0414a30
     </style>
 </head>
 <body>
@@ -592,28 +381,6 @@
         <p id="jsonCount" class="count"></p>
         <div id="jsonContainer" class="container-box"></div>
       </section>
-<<<<<<< HEAD
-
-      <section class="panel" aria-labelledby="computersHeading">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">HARDWARE INVENTORY</p>
-            <h2 id="computersHeading">Computer Units</h2>
-          </div>
-          <span class="section-tag">XML DATA</span>
-        </div>
-        <div class="controls">
-          <button id="xmlGenerate" class="btn btn-main" type="button">Generate</button>
-          <button id="xmlClear" class="btn" type="button">Clear</button>
-          <button id="xmlRaw" class="btn" type="button">Show Raw XML</button>
-        </div>
-        <input id="xmlSearch" class="search" type="text"
-               placeholder="Search by computer ID, name, processor, RAM, GPU, rate, or status..."
-               aria-label="Search computer units" />
-        <div id="xmlResult" class="container-box"></div>
-      </section>
-=======
->>>>>>> 7b7a48d95e26f358b3f7e754adc31dd7c0414a30
     </main>
 
     <script>
@@ -674,7 +441,7 @@ let jsonView = "none";
 
 function setStatus(element, message, type) {
     element.textContent = message;
-    element.className = "status" + type;
+    element.className = type ? "status " + type : "status";
 }
 function setCount(element, message) {
     element.textContent = message;
