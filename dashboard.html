@@ -441,14 +441,14 @@ let jsonView = "none";
 
 function setStatus(element, message, type) {
     element.textContent = message;
-    element.className ="status" + type;
+    element.className = "status" + type;
 }
 function setCount(element, message) {
     element.textContent = message;
 }
 function resetContainer(container, extraClass) {
     container.textContent = "";
-    container.className = "container-box" + extraClass;
+    container.className = extraClass ? "container-box " + extraClass : "container-box";
 }
 
 function loadSessions(jsonText) {
