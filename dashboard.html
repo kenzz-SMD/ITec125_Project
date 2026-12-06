@@ -4,7 +4,317 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Computer Lab Dashboard</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #090909;
+        color: #ededed;
+      }
 
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: 320px;
+        background: #090909;
+        color: #ededed;
+        font-size: 14px;
+      }
+
+      .dashboard {
+        width: 100%;
+        margin: 0 auto;
+        padding: 34px 36px 48px;
+      }
+
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 30px;
+      }
+
+      .brand-mark {
+        display: none;
+      }
+
+      .eyebrow {
+        margin: 0 0 8px;
+        color: #ed1726;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 1.4px;
+      }
+
+      .page-header .eyebrow {
+        margin-bottom: 7px;
+        font-size: 27px;
+        font-weight: 400;
+        letter-spacing: 1px;
+      }
+
+      h1 {
+        margin: 0;
+        color: #f4f4f4;
+        font-size: 20px;
+        line-height: 1.35;
+      }
+
+      .header-copy {
+        margin: 6px 0 0;
+        color: #9b9b9b;
+      }
+
+      [role="tablist"] {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 22px;
+        border-bottom: 1px solid #333;
+      }
+
+      [role="tab"] {
+        padding: 10px 20px;
+        border: 1px solid #3b3b3b;
+        border-bottom: 0;
+        border-radius: 6px 6px 0 0;
+        background: #1b1b1b;
+        color: #d6d6d6;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      [role="tab"]:hover {
+        background: #292929;
+      }
+
+      [role="tab"][aria-selected="true"] {
+        border-color: #d90016;
+        background: #c90014;
+        color: #fff;
+      }
+
+      [role="tab"]:focus-visible,
+      .btn:focus-visible,
+      .search:focus-visible {
+        outline: 2px solid #ff3542;
+        outline-offset: 2px;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .panel {
+        margin: 0 0 40px;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      .section-heading .eyebrow {
+        display: none;
+      }
+
+      h2 {
+        margin: 0;
+        padding-left: 11px;
+        border-left: 4px solid #ed1726;
+        color: #f1f1f1;
+        font-size: 17px;
+        line-height: 22px;
+      }
+
+      .section-tag {
+        color: #a4a4a4;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .btn {
+        min-height: 35px;
+        padding: 0 18px;
+        border: 1px solid #3b3b3b;
+        border-radius: 6px;
+        background: #222;
+        color: #f2f2f2;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        border-color: #686868;
+        background: #2b2b2b;
+      }
+
+      .btn-main {
+        border-color: #d90016;
+        background: #c90014;
+      }
+
+      .btn-main:hover {
+        border-color: #ff2635;
+        background: #e00018;
+      }
+
+      .search {
+        display: block;
+        width: min(100%, 424px);
+        height: 39px;
+        margin: 0 0 10px;
+        padding: 0 12px;
+        border: 1px solid #ed1726;
+        border-radius: 6px;
+        background: #171717;
+        color: #ededed;
+        font: inherit;
+        font-size: 12px;
+      }
+
+      .search::placeholder {
+        color: #888;
+      }
+
+      .status,
+      .count {
+        margin: 0 0 8px;
+        color: #969696;
+        font-size: 12px;
+      }
+
+      .status.success {
+        color: #28c875;
+        font-size: 13px;
+      }
+
+      .status.error {
+        color: #ff5260;
+      }
+
+      .status.loading {
+        color: #e8c35a;
+      }
+
+      .status.info {
+        color: #9ab9ff;
+      }
+
+      .count {
+        margin-bottom: 9px;
+      }
+
+      .container-box {
+        color: #d6d6d6;
+        font-size: 12px;
+      }
+
+      .container-box.sessions-table {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      th {
+        padding: 13px 10px;
+        background: #a90008;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      td {
+        padding: 12px 10px;
+        border-bottom: 1px solid #373737;
+        color: #d0d0d0;
+      }
+
+      tbody tr:nth-child(odd) {
+        background: #1d1d1d;
+      }
+
+      tbody tr:nth-child(even) {
+        background: #141414;
+      }
+
+      .card {
+        margin: 0 0 10px;
+        padding: 15px 17px;
+        border: 1px solid #333;
+        border-left: 3px solid #c90014;
+        border-radius: 5px;
+        background: #171717;
+      }
+
+      .card h3 {
+        margin: 0 0 8px;
+        color: #f1f1f1;
+        font-size: 15px;
+      }
+
+      .card p {
+        margin: 0;
+        color: #aaa;
+        line-height: 1.6;
+      }
+
+      pre {
+        overflow: auto;
+        padding: 14px;
+        border: 1px solid #333;
+        border-radius: 5px;
+        background: #141414;
+        color: #ddd;
+        white-space: pre-wrap;
+      }
+
+      @media (max-width: 640px) {
+        .dashboard {
+          padding: 24px 16px 36px;
+        }
+
+        .page-header {
+          margin-bottom: 24px;
+        }
+
+        .page-header .eyebrow {
+          font-size: 22px;
+        }
+
+        .section-heading {
+          align-items: flex-start;
+        }
+
+        th,
+        td {
+          padding: 10px 8px;
+        }
+      }
+    </style>
 </head>
 <body>
     <main class="dashboard">
@@ -17,7 +327,38 @@
         </div>
       </header>
 
-      <section class="panel" aria-labelledby="sessionsHeading">
+      <!-- Tabs switch between the XML inventory and JSON session panels. -->
+      <div role="tablist" aria-label="Dashboard data">
+        <button id="xmlTab" type="button" role="tab" aria-selected="true"
+                aria-controls="xmlPanel">XML</button>
+        <button id="jsonTab" type="button" role="tab" aria-selected="false"
+                aria-controls="jsonPanel" tabindex="-1">JSON</button>
+      </div>
+
+      <!-- XML is the default visible tab; its result container starts empty. -->
+      <section id="xmlPanel" class="panel" role="tabpanel"
+               aria-labelledby="xmlTab" tabindex="0">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">HARDWARE INVENTORY</p>
+            <h2 id="computersHeading">Computer Units</h2>
+          </div>
+          <span class="section-tag">XML DATA</span>
+        </div>
+        <div class="controls">
+          <button id="xmlGenerate" class="btn btn-main" type="button">Generate</button>
+          <button id="xmlClear" class="btn" type="button">Clear</button>
+          <button id="xmlRaw" class="btn" type="button">Show Raw XML</button>
+        </div>
+        <input id="xmlSearch" class="search" type="text"
+               placeholder="Search by computer ID, name, processor, RAM, GPU, rate, or status..."
+               aria-label="Search computer units" />
+        <div id="xmlResult" class="container-box"></div>
+      </section>
+
+      <!-- JSON starts hidden; its result and status containers start empty. -->
+      <section id="jsonPanel" class="panel" role="tabpanel"
+               aria-labelledby="jsonTab" tabindex="0" hidden>
         <div class="section-heading">
           <div>
             <p class="eyebrow">SESSION RECORDS</p>
@@ -40,28 +381,39 @@
         <p id="jsonCount" class="count"></p>
         <div id="jsonContainer" class="container-box"></div>
       </section>
-
-      <section class="panel" aria-labelledby="computersHeading">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">HARDWARE INVENTORY</p>
-            <h2 id="computersHeading">Computer Units</h2>
-          </div>
-          <span class="section-tag">XML DATA</span>
-        </div>
-        <div class="controls">
-          <button id="xmlGenerate" class="btn btn-main" type="button">Generate</button>
-          <button id="xmlClear" class="btn" type="button">Clear</button>
-          <button id="xmlRaw" class="btn" type="button">Show Raw XML</button>
-        </div>
-        <input id="xmlSearch" class="search" type="text"
-               placeholder="Search by computer ID, name, processor, RAM, GPU, rate, or status..."
-               aria-label="Search computer units" />
-        <div id="xmlResult" class="container-box"></div>
-      </section>
     </main>
 
     <script>
+// Switch the visible panel and keep the tab accessibility state in sync.
+const xmlTab = document.getElementById("xmlTab");
+const jsonTab = document.getElementById("jsonTab");
+const xmlPanel = document.getElementById("xmlPanel");
+const jsonPanel = document.getElementById("jsonPanel");
+
+function switchTab(activeTab) {
+    const showXml = activeTab === "xml";
+    const activePanel = showXml ? xmlPanel : jsonPanel;
+
+    if (!activePanel.hidden) {
+        return;
+    }
+
+    xmlPanel.hidden = !showXml;
+    jsonPanel.hidden = showXml;
+    xmlTab.setAttribute("aria-selected", String(showXml));
+    jsonTab.setAttribute("aria-selected", String(!showXml));
+    xmlTab.tabIndex = showXml ? 0 : -1;
+    jsonTab.tabIndex = showXml ? -1 : 0;
+    console.log("Switched to " + activeTab.toUpperCase() + " tab.");
+}
+
+xmlTab.addEventListener("click", function () {
+    switchTab("xml");
+});
+jsonTab.addEventListener("click", function () {
+    switchTab("json");
+});
+
 const JSON_File = "customersession.json";
 const sessionColumns = [
     "SessionID", "ComputerID", "CustomerName", "SessionDate", "StartTime", "Duration", "TotalAmount"
